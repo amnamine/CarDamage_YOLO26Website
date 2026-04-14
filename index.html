@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOLO26 · Car Damage Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-title">YOLO26</span>
+        <span class="brand-sub">Car damage · static demo</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a class="nav-link" href="https://docs.ultralytics.com/models/yolo26/" target="_blank" rel="noopener noreferrer">Ultralytics YOLO26</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="panel panel-menu" aria-label="Image selection">
+      <div class="panel-head">
+        <h2 class="panel-title">Samples</h2>
+        <p class="panel-hint">Pick a frame — it appears on the left. Run <strong>Predict</strong> for the result on the right.</p>
+      </div>
+      <label class="sr-only" for="imageSearch">Filter samples</label>
+      <input type="search" id="imageSearch" class="search-input" placeholder="Filter by number…" autocomplete="off" />
+      <div class="menu-scroll" id="imageMenu" role="listbox" aria-label="Sample images"></div>
+      <p class="menu-meta"><span id="sampleCount">100</span> paired images</p>
+    </aside>
+
+    <section class="stage" aria-label="Preview">
+      <div class="toolbar">
+        <div class="toolbar-info">
+          <span class="badge" id="selectionBadge">No sample</span>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-primary" id="btnPredict" disabled>
+            <span class="btn-icon" aria-hidden="true">▶</span>
+            Predict
+          </button>
+          <button type="button" class="btn btn-ghost" id="btnReset">
+            <span class="btn-icon" aria-hidden="true">↺</span>
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="compare">
+        <article class="card card-input">
+          <header class="card-head">
+            <span class="card-label">Input</span>
+            <span class="card-path mono" id="inputPathLabel">—</span>
+          </header>
+          <div class="card-body">
+            <div class="frame" id="frameInput">
+              <div class="placeholder" id="placeholderInput">
+                <span class="ph-icon" aria-hidden="true">◇</span>
+                <p>Select a sample from the menu</p>
+              </div>
+              <img class="preview-img" id="imgInput" alt="" hidden />
+            </div>
+          </div>
+        </article>
+
+        <div class="compare-divider" aria-hidden="true">
+          <span class="divider-arrow">→</span>
+        </div>
+
+        <article class="card card-output">
+          <header class="card-head">
+            <span class="card-label">YOLO26 output</span>
+            <span class="card-path mono" id="outputPathLabel">—</span>
+          </header>
+          <div class="card-body">
+            <div class="frame" id="frameOutput">
+              <div class="placeholder" id="placeholderOutput">
+                <span class="ph-icon" aria-hidden="true">◎</span>
+                <p>Prediction appears after you press <strong>Predict</strong></p>
+              </div>
+              <img class="preview-img" id="imgOutput" alt="" hidden />
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Static preview: input from <code>input_images/</code> · output from <code>output_images/</code> · same filename per pair. Serve this folder (e.g. <code>python -m http.server</code>) if the browser blocks local images.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
